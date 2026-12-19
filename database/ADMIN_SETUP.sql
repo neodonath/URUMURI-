@@ -1,0 +1,3 @@
+-- Administrator accounts are now created by the founder through the protected owner API.
+-- Create the first owner from the server terminal with: npm run owner:create
+-- Do not use public registration or manually change roles to create an owner.

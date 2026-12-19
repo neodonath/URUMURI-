@@ -1,0 +1,15 @@
+URUMURI project contents
+- Responsive HTML/CSS/JavaScript frontend
+- Node.js and Express backend
+- MySQL schema and category seed data
+- Student registration and login
+- Secure one-time founder/owner setup command
+- Owner-only administrator creation, listing and removal API/UI
+- Server-verified current account roles on every authenticated request
+- AI assistant and AI study tools integration points
+- Admin learning-document upload and knowledge retrieval foundation
+- Exam upload, practice test and marking guide foundation
+- Premium pricing rules: 100 RWF monthly, 1,000 RWF yearly
+- Marking guide pricing: 50 RWF standard, 20 RWF active premium
+- Environment template and setup documentation
+See README.md for setup instructions and remaining integrations before public launch.

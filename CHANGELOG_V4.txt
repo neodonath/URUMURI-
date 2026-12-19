@@ -1,0 +1,16 @@
+URUMURI V4 - CONTENT-PRESERVING MAINTENANCE UPDATE
+
+IMPORTANT CONTENT-PRESERVATION NOTE
+The existing public page content, wording, sections, category descriptions, navigation labels, plan prices, pricing rules, and visual stylesheet were preserved. No page sections were removed or rewritten.
+
+Changes in this update
+- Hardened saved-user restoration so malformed browser-stored account JSON does not stop the application from loading.
+- Improved network failure messaging when the browser cannot reach the URUMURI server.
+- Made toast notifications degrade safely if a page does not contain the toast element.
+- Made the category selector update optional, avoiding a JavaScript error on a page without that control.
+- Kept the existing HTML pages and CSS unchanged.
+
+Important setup status
+- MySQL, AI provider credentials, and a real payment provider still require configuration using the README and .env.example instructions.
+- Payment checkout is not live until a supported provider and verified server-side callbacks are configured.
+- This package has had JavaScript syntax validation and archive integrity checks; it has not been tested against your live database or deployment environment.

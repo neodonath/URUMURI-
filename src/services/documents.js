@@ -1,0 +1,5 @@
+const fs=require('fs/promises');const path=require('path');const pdfParse=require('pdf-parse');const mammoth=require('mammoth');
+async function extractText(file){const ext=path.extname(file.originalname).toLowerCase();if(ext==='.pdf'){const b=await fs.readFile(file.path);return (await pdfParse(b)).text;}if(ext==='.docx'){return (await mammoth.extractRawText({path:file.path})).value;}if(ext==='.txt'||ext==='.md')return fs.readFile(file.path,'utf8');throw new Error('Supported text extraction formats: PDF, DOCX, TXT and MD. For scanned PDFs/images, OCR processing must be added or the text must be supplied.');}
+function chunkText(text,size=1100,overlap=150){const clean=text.replace(/\s+/g,' ').trim();const chunks=[];for(let i=0;i<clean.length;i+=size-overlap){const part=clean.slice(i,i+size);if(part.length>80)chunks.push(part);if(i+size>=clean.length)break;}return chunks;}
+function cosine(a,b){let dot=0,na=0,nb=0;for(let i=0;i<Math.min(a.length,b.length);i++){dot+=a[i]*b[i];na+=a[i]*a[i];nb+=b[i]*b[i];}return dot/(Math.sqrt(na)*Math.sqrt(nb)||1);}
+module.exports={extractText,chunkText,cosine};

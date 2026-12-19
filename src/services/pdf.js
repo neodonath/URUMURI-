@@ -1,0 +1,3 @@
+const PDFDocument=require('pdfkit');
+function makeGuide(res,{title,questions,answers}){const doc=new PDFDocument({margin:50});res.setHeader('Content-Type','application/pdf');res.setHeader('Content-Disposition','attachment; filename="urumuri-marking-guide.pdf"');doc.pipe(res);doc.fontSize(20).text('URUMURI - MARKING GUIDE',{align:'center'});doc.moveDown().fontSize(14).text(title||'Self-test');doc.moveDown();(questions||[]).forEach((q,i)=>{doc.fontSize(11).text(`${i+1}. ${q.question||q.text||'Question'}`,{continued:false});doc.fontSize(10).fillColor('#174a7e').text(`Answer: ${(answers||[])[i]||'Refer to teacher guidance.'}`);doc.fillColor('#000').moveDown(.7);});doc.end();}
+module.exports={makeGuide};

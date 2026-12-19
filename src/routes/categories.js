@@ -1,0 +1,1 @@
+const router=require('express').Router();const {pool}=require('../config/db');router.get('/',async(req,res,next)=>{try{const [rows]=await pool.query('SELECT id,name,slug,description FROM categories ORDER BY sort_order,name');res.json(rows);}catch(e){next(e);}});module.exports=router;

@@ -1,0 +1,10 @@
+const router=require('express').Router();
+const bcrypt=require('bcryptjs');
+const {z}=require('zod');
+const {pool}=require('../config/db');
+const {auth,owner}=require('../middleware/auth');
+router.use(auth,owner);
+router.get('/users',async(req,res,next)=>{try{const [rows]=await pool.query('SELECT id,name,email,role,premium_until,created_at FROM users ORDER BY created_at DESC LIMIT 500');res.json(rows);}catch(e){next(e);}});
+router.post('/admins',async(req,res,next)=>{try{const data=z.object({name:z.string().min(2).max(100),email:z.string().email(),password:z.string().min(12).max(100)}).parse(req.body);const email=data.email.toLowerCase();const [exists]=await pool.query('SELECT id FROM users WHERE email=?',[email]);if(exists.length)return res.status(409).json({error:'An account with this email already exists.'});const hash=await bcrypt.hash(data.password,12);const [r]=await pool.query('INSERT INTO users(name,email,password_hash,role) VALUES(?,?,?,?)',[data.name,email,hash,'admin']);res.status(201).json({id:r.insertId,name:data.name,email,role:'admin',message:'Administrator created. Share credentials securely and require a password change.'});}catch(e){next(e);}});
+router.delete('/admins/:id',async(req,res,next)=>{try{const id=Number(req.params.id);if(!Number.isSafeInteger(id)||id<1)return res.status(400).json({error:'Invalid account ID.'});const [r]=await pool.query("DELETE FROM users WHERE id=? AND role='admin'",[id]);if(!r.affectedRows)return res.status(404).json({error:'Administrator not found. The owner account cannot be deleted here.'});res.json({success:true});}catch(e){next(e);}});
+module.exports=router;
